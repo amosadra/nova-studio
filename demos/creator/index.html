@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alex Mercer — Product & Growth Consultant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#FAFAFA; --card:#FFFFFF; --ink:#111111; --muted:#5A5A5A; --line:#E5E5E5; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Space Grotesk',sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+    .wrap { max-width:780px; margin:0 auto; padding:56px 24px 90px; }
+    .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:56px; flex-wrap:wrap; gap:12px; }
+    .avail { display:inline-flex; align-items:center; gap:8px; font-size:0.85rem; background:#E9F9EE; color:#137333; padding:6px 12px; border-radius:999px; font-weight:500; }
+    h1 { font-size:clamp(2.2rem,5vw,3.4rem); line-height:1.08; letter-spacing:-0.04em; margin-bottom:20px; }
+    .lead { font-size:1.12rem; color:var(--muted); margin-bottom:34px; }
+    .links { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:64px; }
+    .btn { padding:11px 20px; border-radius:10px; text-decoration:none; font-weight:600; font-size:0.92rem; }
+    .btn-dark { background:var(--ink); color:#fff; }
+    .btn-light { background:var(--card); color:var(--ink); border:1px solid var(--line); }
+    h2 { font-size:0.82rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--muted); margin-bottom:18px; }
+    .project { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+    .project h3 { font-size:1.1rem; margin-bottom:4px; }
+    .project p { font-size:0.92rem; color:var(--muted); }
+    .metric { font-weight:700; font-size:0.9rem; background:#F2F2F2; padding:6px 12px; border-radius:8px; }
+    .back { position:fixed; bottom:18px; right:18px; background:#090A0C; color:#E8FF5A; padding:9px 15px; border-radius:999px; font-size:0.82rem; font-weight:700; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <strong>Alex Mercer</strong>
+      <span class="avail">● Open for Q1 Advisory</span>
+    </div>
+
+    <h1>I help seed-stage SaaS founders fix onboarding & grow MRR.</h1>
+    <p class="lead">Former Head of Product at Finly. Over the past 6 years, I've redesigned activation flows for 20+ B2B startups across Europe and the US.</p>
+
+    <div class="links">
+      <a href="mailto:hello@example.com" class="btn btn-dark">Book a 20-Min Intro</a>
+      <a href="#work" class="btn btn-light">Selected Results</a>
+    </div>
+
+    <section id="work">
+      <h2>Selected Case Studies</h2>
+      <div class="project">
+        <div>
+          <h3>MetricFlow Analytics</h3>
+          <p>Redesigned self-serve signup and interactive dashboard walkthrough.</p>
+        </div>
+        <span class="metric">+38% Activation</span>
+      </div>
+      <div class="project">
+        <div>
+          <h3>PayBridge API</h3>
+          <p>Rebuilt pricing page and developer documentation funnel.</p>
+        </div>
+        <span class="metric">2.1x Demo Calls</span>
+      </div>
+      <div class="project">
+        <div>
+          <h3>Studio North</h3>
+          <p>Created high-intent B2B landing pages for paid search campaigns.</p>
+        </div>
+        <span class="metric">-41% CAC</span>
+      </div>
+    </section>
+  </div>
+  <a href="../../index.html" class="back">← Back to Nova Studio</a>
+</body>
+</html>
