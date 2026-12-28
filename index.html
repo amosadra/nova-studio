@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova Studio — High-Converting Landing Pages in 48 Hours</title>
+  <meta name="description" content="Nova Studio designs and builds fast, modern, high-converting landing pages and one-page websites for startups, creators, and small businesses in 48 hours." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090A0C;
+      --surface: #111317;
+      --surface-2: #171A20;
+      --border: #232730;
+      --text: #F4F5F7;
+      --muted: #9AA2B1;
+      --accent: #E8FF5A;
+      --accent-dark: #090A0C;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(232, 255, 90, 0.08), transparent 38%),
+        radial-gradient(circle at 85% 25%, rgba(92, 130, 255, 0.06), transparent 40%);
+    }
+
+    .serif { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(9, 10, 12, 0.78);
+      border-bottom: 1px solid rgba(35, 39, 48, 0.7);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-decoration: none;
+      transition: transform 0.2s, background 0.2s, border-color 0.2s;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: #f0ff85;
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: #3d4452;
+      transform: translateY(-2px);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 92px 0 76px;
+      text-align: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(232, 255, 90, 0.08);
+      border: 1px solid rgba(232, 255, 90, 0.25);
+      color: var(--accent);
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 26px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 6vw, 4.8rem);
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      max-width: 880px;
+      margin: 0 auto 22px;
+    }
+
+    .hero h1 .serif {
+      font-style: italic;
+      color: var(--accent);
+      font-size: 1.08em;
+    }
+
+    .hero p {
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 54px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 720px;
+      margin: 0 auto;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+    }
+
+    .stat span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Section */
+    section { padding: 78px 0; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 42px;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.9rem, 3.8vw, 2.8rem);
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 440px;
+      font-size: 0.98rem;
+    }
+
+    /* Work Grid */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .work-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .work-card:hover {
+      transform: translateY(-5px);
+      border-color: #3a404f;
+    }
+
+    .preview-box {
+      height: 210px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .preview-saas {
+      background: linear-gradient(135deg, #121728 0%, #0A0D16 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .preview-coffee {
+      background: linear-gradient(135deg, #2D211B 0%, #19120E 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .preview-creator {
+      background: linear-gradient(135deg, #1E2321 0%, #111413 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mock-bar {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mock-bar span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+    }
+
+    .mock-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .mock-sub {
+      font-size: 0.85rem;
+      opacity: 0.72;
+      margin-top: 4px;
+    }
+
+    .tag {
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+    }
+
+    .work-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .work-body h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .work-body p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .work-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .work-link:hover { text-decoration: underline; }
+
+    /* Process */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+    }
+
+    .step-num {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .step-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .step-card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-card.featured {
+      background: linear-gradient(180deg, rgba(232, 255, 90, 0.08) 0%, var(--surface) 45%);
+      border-color: rgba(232, 255, 90, 0.45);
+    }
+
+    .badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-dark);
+      margin-bottom: 14px;
+    }
+
+    .price-card h3 { font-size: 1.2rem; margin-bottom: 6px; }
+    .price-desc { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
+
+    .price {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      margin-bottom: 22px;
+    }
+
+    .price span {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .features {
+      list-style: none;
+      margin-bottom: 28px;
+      flex: 1;
+    }
+
+    .features li {
+      font-size: 0.92rem;
+      color: #D2D7E0;
+      margin-bottom: 10px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .features li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .payment-note {
+      margin-top: 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Contact */
+    .cta-box {
+      background: linear-gradient(135deg, #14171F 0%, #0E1015 100%);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 56px 32px;
+      text-align: center;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    .cta-box p {
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 30px;
+    }
+
+    .contact-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 34px 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .work-grid, .steps, .pricing-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .stats { grid-template-columns: 1fr; gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <img src="assets/logo.svg" alt="Nova Studio Logo" />
+        <span>Nova Studio</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#work">Live Demos</a>
+        <a href="#process">Process</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact" class="btn btn-primary" style="padding: 9px 18px; color: #090A0C;">Start a Project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="pill">
+          <span class="dot"></span>
+          Available for 3 new projects this week
+        </div>
+        <h1>Landing pages that turn visitors into <span class="serif">paying clients.</span></h1>
+        <p>We design and ship fast, mobile-ready, custom-coded landing pages and portfolios for startups, creators, and small businesses — delivered in 48 hours.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Book Your Page →</a>
+          <a href="#work" class="btn btn-ghost">Explore Live Demos</a>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <strong>48 Hours</strong>
+            <span>Average first draft delivery</span>
+          </div>
+          <div class="stat">
+            <strong>100% Custom</strong>
+            <span>Clean code, zero bloated builders</span>
+          </div>
+          <div class="stat">
+            <strong>EUR / USDT</strong>
+            <span>Simple, fast global payments</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Live Demos</div>
+            <h2>Built to look sharp & load fast.</h2>
+          </div>
+          <p>Click any project below to inspect the live, responsive site directly in your browser.</p>
+        </div>
+
+        <div class="work-grid">
+          <article class="work-card">
+            <div class="preview-box preview-saas">
+              <div class="mock-bar"><span></span><span></span><span></span></div>
+              <div>
+                <div class="mock-title" style="color:#E8FF5A;">VeloAI</div>
+                <div class="mock-sub">AI Workflow Automation SaaS</div>
+              </div>
+              <span class="tag">SaaS / Startup</span>
+            </div>
+            <div class="work-body">
+              <h3>VeloAI — Product Launch Page</h3>
+              <p>High-contrast dark SaaS landing page with interactive pricing toggle, feature bento grid, and waitlist signup.</p>
+              <a href="demos/saas/index.html" target="_blank" class="work-link">Open Live Demo ↗</a>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="preview-box preview-coffee">
+              <div class="mock-bar"><span></span><span></span><span></span></div>
+              <div>
+                <div class="mock-title" style="color:#F5E6D3;">Kora Roasters</div>
+                <div class="mock-sub">Specialty Coffee & Local Cafe</div>
+              </div>
+              <span class="tag">Local Business</span>
+            </div>
+            <div class="work-body">
+              <h3>Kora Roasters — Brand & Menu Site</h3>
+              <p>Warm editorial website for a boutique coffee shop featuring interactive menu filtering, hours, and table booking CTA.</p>
+              <a href="demos/coffee/index.html" target="_blank" class="work-link">Open Live Demo ↗</a>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="preview-box preview-creator">
+              <div class="mock-bar"><span></span><span></span><span></span></div>
+              <div>
+                <div class="mock-title" style="color:#FFFFFF;">Alex Mercer</div>
+                <div class="mock-sub">Product Designer & Consultant</div>
+              </div>
+              <span class="tag">Personal Portfolio</span>
+            </div>
+            <div class="work-body">
+              <h3>Alex Mercer — Personal Portfolio</h3>
+              <p>Clean, minimalist portfolio built for freelancers, founders, and consultants who want to close higher-ticket leads.</p>
+              <a href="demos/creator/index.html" target="_blank" class="work-link">Open Live Demo ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">How It Works</div>
+            <h2>Zero friction. From idea to live URL.</h2>
+          </div>
+          <p>No endless meetings or agency delays. Tell us what you need and get a live preview link fast.</p>
+        </div>
+
+        <div class="steps">
+          <div class="step-card">
+            <div class="step-num">01 / BRIEF</div>
+            <h3>Share your idea</h3>
+            <p>Send a short message on Discord, Telegram, or Email with your business details, goals, and any links you like.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02 / BUILD</div>
+            <h3>Live preview in 24–48h</h3>
+            <p>We design and code your responsive page and send you a private live link so you can test it on mobile and desktop.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03 / LAUNCH</div>
+            <h3>Revisions & free hosting setup</h3>
+            <p>We polish every detail, hand over the clean source files, and help you deploy it on free hosting with your domain.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Simple Pricing</div>
+            <h2>Fixed prices. No hidden fees.</h2>
+          </div>
+          <p>50% upfront to start, 50% only when you are happy with the final live preview.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <h3>Starter One-Pager</h3>
+            <p class="price-desc">Perfect for personal portfolios, link-in-bio, or waitlists.</p>
+            <div class="price">€49 <span>/ one-time</span></div>
+            <ul class="features">
+              <li>Clean 1-page responsive design</li>
+              <li>Mobile & desktop optimized</li>
+              <li>Contact links & social buttons</li>
+              <li>1 round of revisions</li>
+              <li>Delivered in 24–48 hours</li>
+            </ul>
+            <a href="#contact" class="btn btn-ghost">Choose Starter</a>
+          </div>
+
+          <div class="price-card featured">
+            <span class="badge">Most Popular</span>
+            <h3>Pro Landing Page</h3>
+            <p class="price-desc">Best for startups, SaaS, agencies, and local businesses.</p>
+            <div class="price">€99 <span>/ one-time</span></div>
+            <ul class="features">
+              <li>Custom high-converting layout (up to 7 sections)</li>
+              <li>Interactive elements (tabs, FAQ, pricing toggle)</li>
+              <li>SEO meta tags & fast load speed</li>
+              <li>2 rounds of revisions</li>
+              <li>Free hosting setup (Cloudflare / GitHub / Netlify)</li>
+            </ul>
+            <a href="#contact" class="btn btn-primary">Choose Pro →</a>
+          </div>
+
+          <div class="price-card">
+            <h3>Multi-Page Site</h3>
+            <p class="price-desc">For growing brands needing a full online presence.</p>
+            <div class="price">€179 <span>/ one-time</span></div>
+            <ul class="features">
+              <li>Up to 4 custom-designed pages</li>
+              <li>Custom SVG logo polish included</li>
+              <li>Lead capture form integration</li>
+              <li>3 rounds of revisions</li>
+              <li>Priority 72-hour delivery</li>
+            </ul>
+            <a href="#contact" class="btn btn-ghost">Choose Multi-Page</a>
+          </div>
+        </div>
+
+        <p class="payment-note">Accepted payments: EUR Bank Transfer (SEPA / IBAN) & Crypto (USDT / USDC).</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="cta-box">
+          <div class="eyebrow">Let's Build</div>
+          <h2>Need a clean website this week?</h2>
+          <p>Message us directly with a quick summary of your project. We usually reply within a few hours.</p>
+          <div class="contact-buttons">
+            <a href="mailto:sadra.bas@outlook.com?subject=New%20Website%20Inquiry%20-%20Nova%20Studio" class="btn btn-primary">Email: sadra.bas@outlook.com</a>
+            <a href="https://t.me/Sadra_bas" target="_blank" class="btn btn-ghost">Telegram: @Sadra_bas</a>
+            <button type="button" class="btn btn-ghost" onclick="navigator.clipboard.writeText('amosadra'); this.textContent='Copied Discord: amosadra ✓'; setTimeout(() => this.textContent='Discord: amosadra', 2500);">Discord: amosadra</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="container">
+    <footer>
+      <span>© 2026 Nova Studio. All rights reserved.</span>
+      <span>Fast, custom-coded websites for modern brands.</span>
+    </footer>
+  </div>
+
+</body>
+</html>
