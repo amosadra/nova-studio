@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kora Roasters — Specialty Coffee & Bakery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#F7F3EC; --surface:#EFE8DC; --ink:#1F1814; --muted:#6B5D54; --accent:#9C4A2B; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'DM Sans',sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+    .serif { font-family:'Cormorant Garamond',serif; }
+    .container { max-width:1020px; margin:0 auto; padding:0 24px; }
+    header { display:flex; justify-content:space-between; align-items:center; padding:26px 0; border-bottom:1px solid rgba(31,24,20,0.12); }
+    .brand { font-size:1.7rem; font-weight:600; letter-spacing:0.02em; }
+    .btn { background:var(--ink); color:var(--bg); padding:11px 22px; border-radius:999px; text-decoration:none; font-size:0.9rem; font-weight:500; }
+    .hero { padding:78px 0 64px; display:grid; grid-template-columns:1.2fr 0.8fr; gap:40px; align-items:center; }
+    .hero h1 { font-size:clamp(2.8rem,5.5vw,4.5rem); line-height:0.98; margin-bottom:18px; }
+    .hero p { color:var(--muted); margin-bottom:26px; max-width:460px; }
+    .info-box { background:var(--surface); padding:32px; border-radius:20px; border:1px solid rgba(31,24,20,0.1); }
+    .info-box h3 { font-size:1.3rem; margin-bottom:14px; }
+    .info-row { display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid rgba(31,24,20,0.08); font-size:0.92rem; }
+    .menu { padding:56px 0 88px; }
+    .tabs { display:flex; gap:10px; margin:20px 0 30px; flex-wrap:wrap; }
+    .tabs button { padding:8px 18px; border-radius:999px; border:1px solid rgba(31,24,20,0.2); background:transparent; cursor:pointer; font-weight:500; color:var(--ink); }
+    .tabs button.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .items { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+    .item { background:var(--surface); padding:20px 22px; border-radius:16px; display:flex; justify-content:space-between; gap:16px; }
+    .item h4 { font-size:1.05rem; margin-bottom:4px; }
+    .item p { font-size:0.88rem; color:var(--muted); }
+    .item .p { font-weight:700; color:var(--accent); white-space:nowrap; }
+    .back { position:fixed; bottom:18px; right:18px; background:#090A0C; color:#E8FF5A; padding:9px 15px; border-radius:999px; font-size:0.82rem; font-weight:700; text-decoration:none; }
+    @media(max-width:768px){ .hero,.items{ grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand serif">KORA ROASTERS</div>
+      <a href="#menu" class="btn">View Menu</a>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.14em; color:var(--accent); font-weight:700; margin-bottom:12px;">Small-Batch Roastery · Demo by Nova Studio</div>
+        <h1 class="serif">Slow mornings, roasted <i>fresh</i> daily.</h1>
+        <p>Single-origin espresso, ceremonial matcha, and sourdough pastries baked every morning at 6:00 AM in the heart of Karaköy.</p>
+        <a href="#menu" class="btn">Explore Today's Menu</a>
+      </div>
+      <div class="info-box">
+        <h3 class="serif">Visit Our Roastery</h3>
+        <div class="info-row"><span>Mon – Fri</span><strong>07:30 – 20:00</strong></div>
+        <div class="info-row"><span>Sat – Sun</span><strong>08:30 – 21:00</strong></div>
+        <div class="info-row"><span>Location</span><strong>42 Harbour St, Suite 2</strong></div>
+        <div class="info-row" style="border:none;"><span>Wifi & Seating</span><strong>Available</strong></div>
+      </div>
+    </section>
+
+    <section id="menu" class="menu">
+      <h2 class="serif" style="font-size:2.6rem;">House Menu</h2>
+      <div class="tabs">
+        <button class="active" onclick="filter('all', this)">All</button>
+        <button onclick="filter('coffee', this)">Coffee</button>
+        <button onclick="filter('bakery', this)">Bakery</button>
+      </div>
+      <div class="items" id="menuList">
+        <div class="item" data-cat="coffee"><div><h4>Ethiopian Pour-Over</h4><p>Floral bergamot, jasmine, honey finish</p></div><div class="p">€4.50</div></div>
+        <div class="item" data-cat="coffee"><div><h4>Oat Flat White</h4><p>Double ristretto, silky barista oat milk</p></div><div class="p">€4.20</div></div>
+        <div class="item" data-cat="coffee"><div><h4>Cold Brew Tonic</h4><p>18-hour steep with orange peel & tonic</p></div><div class="p">€4.80</div></div>
+        <div class="item" data-cat="bakery"><div><h4>Cardamom Brioche Knot</h4><p>Warm spiced Scandinavian pastry</p></div><div class="p">€3.90</div></div>
+        <div class="item" data-cat="bakery"><div><h4>Pistachio Croissant</h4><p>Twice-baked with roasted pistachio cream</p></div><div class="p">€4.60</div></div>
+        <div class="item" data-cat="bakery"><div><h4>Sourdough Tartine</h4><p>Whipped ricotta, fig jam, flaky sea salt</p></div><div class="p">€6.50</div></div>
+      </div>
+    </section>
+  </div>
+  <a href="../../index.html" class="back">← Back to Nova Studio</a>
+  <script>
+    function filter(cat, btn) {
+      document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.item').forEach(el => {
+        el.style.display = (cat === 'all' || el.dataset.cat === cat) ? 'flex' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
